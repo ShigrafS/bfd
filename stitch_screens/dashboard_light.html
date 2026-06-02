@@ -1,0 +1,357 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>GraphGuard - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "background": "#f9f9fb",
+                        "inverse-primary": "#adc6ff",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2f3132",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#1a1c1d",
+                        "surface-tint": "#005bc1",
+                        "outline-variant": "#c1c6d7",
+                        "surface-container-highest": "#e2e2e4",
+                        "surface-bright": "#f9f9fb",
+                        "on-primary-fixed": "#001a41",
+                        "surface-variant": "#e2e2e4",
+                        "on-secondary-fixed-variant": "#6a3b00",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#c8c6c8",
+                        "primary-container": "#0070eb",
+                        "primary": "#0058bc",
+                        "on-background": "#1a1c1d",
+                        "surface-container-high": "#e8e8ea",
+                        "secondary-fixed": "#ffdcbf",
+                        "surface-container": "#eeeef0",
+                        "outline": "#717786",
+                        "primary-fixed": "#d8e2ff",
+                        "surface": "#f9f9fb",
+                        "secondary-container": "#fe9400",
+                        "tertiary-fixed": "#e4e2e4",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#fefcff",
+                        "surface-dim": "#d9dadc",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#414755",
+                        "inverse-on-surface": "#f0f0f2",
+                        "tertiary-container": "#757476",
+                        "on-tertiary-container": "#fffcfe",
+                        "secondary-fixed-dim": "#ffb874",
+                        "surface-container-low": "#f3f3f5",
+                        "primary-fixed-dim": "#adc6ff",
+                        "secondary": "#8c5000",
+                        "on-primary-fixed-variant": "#004493",
+                        "on-tertiary-fixed-variant": "#474649",
+                        "on-tertiary-fixed": "#1b1b1d",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#2d1600",
+                        "tertiary": "#5c5b5e",
+                        "on-secondary-container": "#633700"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "lg": "48px",
+                        "xl": "80px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 24px -4px rgba(26, 28, 29, 0.05);
+        }
+        .upload-zone {
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(0, 88, 188, 0.03),
+                rgba(0, 88, 188, 0.03) 10px,
+                rgba(249, 249, 251, 0) 10px,
+                rgba(249, 249, 251, 0) 20px
+            );
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col md:flex-row antialiased selection:bg-primary/20 selection:text-primary">
+<!-- Mobile Top Navigation -->
+<header class="md:hidden bg-surface/70 backdrop-blur-xl fixed top-0 left-0 w-full z-50 border-b border-black/5 shadow-sm h-20 px-margin-mobile flex justify-between items-center">
+<div class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface">GraphGuard</div>
+<div class="flex gap-sm">
+<button class="p-xs hover:bg-on-surface/5 rounded-lg transition-all text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-xs hover:bg-on-surface/5 rounded-lg transition-all text-on-surface-variant">
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant/30" data-alt="A tightly cropped headshot of a professional analyst with a neutral expression, brightly lit against a neutral background. Modern, clean styling fitting a corporate dashboard avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN_TF8kjmQj4fMHwpB7GjkAPQhRaP8qxwI_FS9NLAGxmZg-TuNPhYcoUGkgIDF0Js4Uom5wcccNRSskYUwmEwkfW9Lt57ZV_sclFfrTp0Bcs6DifnWjSCb0Zhn2AgT3yNTk_OJfvRavoo_ftb45SC1m4jP9hnQfnwUT11ny4ldPuqNi7JCCpKvJtKaOwxbXfV6x0SGl77X31-AJInHQWqfWslHNDtVk73YL1XuHXre5y7wRKJRUqVjgBoOD8aA5R_tNfkKW_7exaY">
+</button>
+</div>
+</header>
+<!-- Side Navigation (Desktop) -->
+<nav class="hidden md:flex fixed left-0 top-0 bottom-0 h-screen p-md flex-col w-72 border-r border-black/5 bg-surface/80 backdrop-blur-2xl shadow-lg z-40">
+<div class="mb-lg">
+<div class="font-headline-md text-headline-md text-primary mb-sm">GraphGuard</div>
+<div class="flex items-center gap-sm p-sm rounded-lg bg-surface-container-low/50 backdrop-blur-md">
+<img alt="Fraud Analyst Avatar" class="w-10 h-10 rounded-full border border-outline-variant/30" data-alt="A tightly cropped headshot of a professional analyst with a neutral expression, brightly lit against a neutral background. Modern, clean styling fitting a corporate dashboard avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnLjRwnNCJH6KLVkYIsuxgbQjBrZzniZLLuEjiQhsENu2_ZcqtOi79pyWfdWQDWSKXXMRV8jUdZHsQEmqH3m71kB0svPJPD6Dt8Kw1aOiyC2ac9mafo94XDOcLVTeAyi7711j7UD-qzuwfrfhv1wClxHzVvCzyCf_yPR8xM_lSLEUIruuoYRxqcrGHJ-7-TOjJwZVcZABqTtLN3htC7uCMShWPrAf_9zA7UKAriAya2aHDKnR0jQWz6QGBiruC8i3-FBdaXWbzE1w">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface">Analyst Terminal</div>
+<div class="font-label-sm text-label-sm text-primary flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-primary inline-block"></span>System Secure</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-xs font-label-md text-label-md flex-grow">
+<a class="flex items-center gap-sm px-md py-sm bg-primary-container text-on-primary-container rounded-xl font-semibold opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+                Investigations
+            </a>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group_work">group_work</span>
+                Fraud Rings
+            </a>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+                Settings
+            </a>
+</div>
+<div class="mt-auto flex flex-col gap-md">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-sm px-md rounded-lg hover:bg-primary/90 transition-colors shadow-sm flex justify-center items-center gap-sm">
+<span class="material-symbols-outlined" data-icon="upload">upload</span>
+                 Upload Dataset
+            </button>
+<div class="flex flex-col gap-xs border-t border-outline-variant/30 pt-sm">
+<a class="flex items-center gap-sm px-sm py-xs text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="help">help</span>
+                    Help Center
+                </a>
+<a class="flex items-center gap-sm px-sm py-xs text-on-surface-variant hover:text-error transition-colors font-label-sm text-label-sm" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="logout">logout</span>
+                    Log Out
+                </a>
+</div>
+</div>
+</nav>
+<!-- Main Workspace -->
+<main class="flex-grow pt-24 md:pt-lg px-margin-mobile md:px-margin-desktop md:ml-72 max-w-[1440px] mx-auto w-full pb-xl">
+<div class="flex justify-between items-end mb-lg">
+<div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface mb-xs">Dashboard</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Real-time graph analysis and threat detection.</p>
+</div>
+<div class="hidden md:flex gap-sm">
+<button class="p-sm glass-card rounded-lg hover:bg-surface-container-highest transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</div>
+<!-- Upload Zone -->
+<section class="glass-card rounded-xl p-md border-2 border-dashed border-outline-variant/50 upload-zone flex flex-col items-center justify-center text-center mb-xl hover:border-primary transition-colors cursor-pointer min-h-[200px] group relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors z-0"></div>
+<div class="relative z-10">
+<div class="w-16 h-16 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center mx-auto mb-md group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-[32px]" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-xs">Drop Dataset Here</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto">Upload CSV, JSON, or GraphML files for immediate structural analysis. Maximum file size 500MB.</p>
+<button class="mt-md px-md py-sm bg-surface text-on-surface border border-outline-variant/30 rounded-lg font-label-md text-label-md hover:bg-surface-container-high transition-colors shadow-sm">
+                    Browse Files
+                </button>
+</div>
+</section>
+<!-- Summary Dashboard Grid -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xl">
+<!-- Processing Status -->
+<div class="md:col-span-4 glass-card rounded-xl p-md flex flex-col justify-between min-h-[160px]">
+<div class="flex justify-between items-start mb-md">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase">Processing Status</h3>
+<span class="material-symbols-outlined text-primary" data-icon="memory">memory</span>
+</div>
+<div>
+<div class="flex items-end gap-sm mb-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface">Active</span>
+<span class="font-body-md text-body-md text-primary mb-1">Optimum</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-1.5 rounded-full" style="width: 85%"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-sm">Compute load 85% • Latency 12ms</p>
+</div>
+</div>
+<!-- Total Nodes Scanned -->
+<div class="md:col-span-4 glass-card rounded-xl p-md flex flex-col justify-between min-h-[160px]">
+<div class="flex justify-between items-start mb-md">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase">Total Nodes Scanned</h3>
+<span class="material-symbols-outlined text-outline" data-icon="scatter_plot">scatter_plot</span>
+</div>
+<div>
+<div class="flex items-end gap-sm mb-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface">1.24M</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px] text-[#2e7d32]" data-icon="trending_up">trending_up</span>
+<span class="text-[#2e7d32]">+14.2%</span> from last week
+                    </p>
+</div>
+</div>
+<!-- Fraud Rings Identified -->
+<div class="md:col-span-4 glass-card rounded-xl p-md flex flex-col justify-between min-h-[160px] relative overflow-hidden group">
+<div class="flex justify-between items-start mb-md relative z-10">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase">Fraud Rings Identified</h3>
+<span class="material-symbols-outlined text-error" data-icon="group_remove">group_remove</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-end gap-sm mb-xs">
+<span class="font-headline-lg text-headline-lg text-error">24</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px] text-error" data-icon="warning">warning</span>
+                         3 high confidence clusters
+                    </p>
+</div>
+<!-- Abstract map background -->
+<div class="absolute -bottom-10 -right-10 w-48 h-48 opacity-20 pointer-events-none transition-transform duration-700 group-hover:scale-110" style="background-image: radial-gradient(circle, #ba1a1a 2px, transparent 2px), radial-gradient(circle, #ba1a1a 2px, transparent 2px); background-size: 20px 20px; background-position: 0 0, 10px 10px;"></div>
+</div>
+</section>
+<!-- High-Risk Alerts Feed -->
+<section class="glass-card rounded-xl overflow-hidden flex flex-col">
+<div class="p-md border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-lowest/50">
+<h3 class="font-headline-md text-headline-md text-on-surface">High-Risk Alerts</h3>
+<button class="font-label-md text-label-md text-primary hover:underline">View All</button>
+</div>
+<div class="flex flex-col">
+<!-- Alert Item -->
+<div class="p-md border-b border-outline-variant/20 hover:bg-surface-container-lowest/80 transition-colors flex items-start gap-md min-h-[80px]">
+<div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0 mt-xs">
+<span class="material-symbols-outlined text-[20px]" data-icon="priority_high">priority_high</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-xs">
+<h4 class="font-label-md text-label-md font-bold text-on-surface">Anomalous Subgraph Detected</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2m ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-sm">Cluster C-892 shows perfectly symmetric bipartite connections typical of synthetic identity farming.</p>
+<div class="flex gap-xs">
+<span class="px-sm py-xs bg-error/10 text-error font-label-sm text-label-sm rounded-md">Score: 0.94</span>
+<span class="px-sm py-xs bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm rounded-md border border-outline-variant/30">Nodes: 42</span>
+</div>
+</div>
+</div>
+<!-- Alert Item -->
+<div class="p-md border-b border-outline-variant/20 hover:bg-surface-container-lowest/80 transition-colors flex items-start gap-md min-h-[80px]">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0 mt-xs">
+<span class="material-symbols-outlined text-[20px]" data-icon="device_hub">device_hub</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-xs">
+<h4 class="font-label-md text-label-md font-bold text-on-surface">Velocity Spike in IP Subnet</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant">15m ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-sm">Rapid sequential account creations linked to a single residential proxy network in Eastern Europe.</p>
+<div class="flex gap-xs">
+<span class="px-sm py-xs bg-secondary/10 text-secondary font-label-sm text-label-sm rounded-md">Score: 0.78</span>
+<span class="px-sm py-xs bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm rounded-md border border-outline-variant/30">IPs: 14</span>
+</div>
+</div>
+</div>
+<!-- Alert Item -->
+<div class="p-md hover:bg-surface-container-lowest/80 transition-colors flex items-start gap-md min-h-[80px]">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0 mt-xs">
+<span class="material-symbols-outlined text-[20px]" data-icon="share">share</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-xs">
+<h4 class="font-label-md text-label-md font-bold text-on-surface">Cyclic Transaction Pattern</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1h ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-sm">Funds moving in a closed loop across 5 nodes, suggesting potential wash trading or laundering.</p>
+<div class="flex gap-xs">
+<span class="px-sm py-xs bg-secondary/10 text-secondary font-label-sm text-label-sm rounded-md">Score: 0.81</span>
+<span class="px-sm py-xs bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm rounded-md border border-outline-variant/30">Edges: 12</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface/80 backdrop-blur-2xl border-t border-black/5 flex justify-around items-center h-16 pb-safe z-50">
+<a class="flex flex-col items-center justify-center w-full h-full text-primary" href="#">
+<div class="px-sm py-xs bg-primary-container rounded-full mb-1">
+<span class="material-symbols-outlined text-[24px]" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+</div>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[24px] mb-1" data-icon="hub">hub</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[24px] mb-1" data-icon="group_work">group_work</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[24px] mb-1" data-icon="tune">tune</span>
+</a>
+</nav>
+<!-- Global Footer -->
+<footer class="w-full py-xl px-margin-mobile md:px-margin-desktop bg-surface-container-lowest border-t border-outline-variant/30 mt-auto md:ml-72 relative z-10 hidden md:block">
+<div class="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface">GraphGuard</div>
+<div class="flex gap-md font-label-sm text-label-sm">
+<a class="text-on-surface-variant hover:text-primary transition-all duration-300 underline decoration-primary/30 underline-offset-4" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-all duration-300 underline decoration-primary/30 underline-offset-4" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-all duration-300 underline decoration-primary/30 underline-offset-4" href="#">API Documentation</a>
+<a class="text-on-surface-variant hover:text-primary transition-all duration-300 underline decoration-primary/30 underline-offset-4" href="#">Contact Support</a>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">
+                © 2024 GraphGuard AI. Advanced GNN Fraud Protection.
+            </div>
+</div>
+</footer>
+</body></html>

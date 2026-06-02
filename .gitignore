@@ -1,0 +1,26 @@
+# Python Virtual Environment
+venv/
+fraud-system/venv/
+
+# Large dataset directory junction
+final_year _project/
+
+# Compiled models & data artifacts
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.pkl
+*.onnx
+*.onnx.data
+*.pt
+*.npy
+
+# Environments
+.env
+.env.local
+.env.*
+
+# Logs
+*.log
